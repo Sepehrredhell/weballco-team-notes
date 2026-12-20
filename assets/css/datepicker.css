@@ -1,0 +1,36 @@
+/* Jalali date picker */
+.wac-datepicker-wrap { position: relative; display: flex; align-items: center; }
+.wac-datepicker-wrap .wac-datepicker { cursor: pointer; padding-inline-end: 34px; }
+.wac-datepicker-clear { position: absolute; inset-inline-end: 8px; background: none; border: 0; font-size: 20px; cursor: pointer; color: var(--wac-muted, #4a5878); line-height: 1; }
+
+.wac-dp {
+	position: absolute;
+	z-index: 100002;
+	width: 292px;
+	background: var(--wac-surface, #fff);
+	color: var(--wac-text, #0f1f45);
+	border: 1px solid var(--wac-border, #dbe2ee);
+	border-radius: 12px;
+	box-shadow: 0 8px 30px rgba(26, 54, 115, 0.25);
+	padding: 12px;
+	direction: rtl;
+	font-family: var(--wac-font, 'Vazirmatn', Tahoma, sans-serif);
+	font-size: 13px;
+}
+.wac-dp[hidden] { display: none; }
+.wac-dp-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 8px; background: var(--wac-gradient, linear-gradient(135deg, #1a3673, #2ab5b5)); color: #fff; border-radius: 8px; padding: 6px; }
+.wac-dp-title { font-weight: 700; color: #fff; }
+.wac-dp-nav { background: rgba(255, 255, 255, 0.2); border: 0; color: #fff; width: 30px; height: 30px; border-radius: 6px; cursor: pointer; font-size: 16px; }
+.wac-dp-nav:hover { background: rgba(255, 255, 255, 0.35); }
+.wac-dp-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; text-align: center; }
+.wac-dp-dow { font-size: 11px; font-weight: 700; padding: 4px 0; color: var(--wac-muted, #4a5878); }
+.wac-dp-day { background: none; border: 0; border-radius: 6px; height: 32px; cursor: pointer; color: inherit; font-family: inherit; }
+.wac-dp-day:hover { background: var(--wac-light, #f5f7fa); color: #0f1f45; }
+.wac-dp-day.is-today { outline: 2px solid var(--wac-teal, #2ab5b5); }
+.wac-dp-day.is-selected { background: var(--wac-navy, #1a3673); color: #fff; }
+.wac-dp-day.is-friday { color: var(--wac-danger-dark, #c0392b); }
+.wac-dp-day.is-selected.is-friday { color: #fff; }
+.wac-dp-day:disabled { visibility: hidden; }
+.wac-dp-quick { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.wac-dp-quick button { flex: 1 1 auto; padding: 5px 8px; border-radius: 6px; border: 1px solid var(--wac-border, #dbe2ee); background: var(--wac-surface, #fff); color: var(--wac-text, #0f1f45); cursor: pointer; font-family: inherit; font-size: 12px; }
+.wac-dp-quick button:hover { background: var(--wac-teal, #2ab5b5); color: #0f1f45; }

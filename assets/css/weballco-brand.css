@@ -1,0 +1,123 @@
+/* WebAllCo brand tokens + shared components */
+@font-face {
+	font-family: 'Vazirmatn';
+	src: url('../fonts/Vazirmatn/Vazirmatn-Regular.woff2') format('woff2');
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Vazirmatn';
+	src: url('../fonts/Vazirmatn/Vazirmatn-Bold.woff2') format('woff2');
+	font-weight: 700;
+	font-style: normal;
+	font-display: swap;
+}
+
+:root {
+	--wac-navy: #1a3673;
+	--wac-teal: #2ab5b5;
+	--wac-dark: #0f1f45;
+	--wac-light: #f5f7fa;
+	--wac-white: #ffffff;
+
+	--wac-success: #2ecc71;
+	--wac-warning: #f39c12;
+	--wac-danger: #e74c3c;
+
+	--wac-success-dark: #1e8449;
+	--wac-warning-dark: #d68910;
+	--wac-danger-dark: #c0392b;
+	--wac-teal-light: #7ee0e0;
+
+	--wac-gradient: linear-gradient(135deg, #1a3673 0%, #2ab5b5 100%);
+	--wac-gradient-reverse: linear-gradient(135deg, #2ab5b5 0%, #1a3673 100%);
+
+	--wac-radius: 12px;
+	--wac-radius-sm: 8px;
+	--wac-shadow: 0 3px 15px rgba(26, 54, 115, 0.1);
+	--wac-shadow-lg: 0 8px 30px rgba(26, 54, 115, 0.15);
+
+	--wac-font: 'Vazirmatn', 'Inter', -apple-system, 'Segoe UI', Tahoma, sans-serif;
+
+	/* Surface tokens (overridden in dark mode) */
+	--wac-bg: var(--wac-light);
+	--wac-surface: var(--wac-white);
+	--wac-text: var(--wac-dark);
+	--wac-muted: #4a5878;
+	--wac-border: #dbe2ee;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root {
+		--wac-bg: #0b1430;
+		--wac-surface: #152247;
+		--wac-text: #eef2fb;
+		--wac-muted: #aebbd6;
+		--wac-border: #2a3a68;
+		--wac-shadow: 0 3px 15px rgba(0, 0, 0, 0.35);
+	}
+}
+
+/* ---------- Shared components ---------- */
+.wac-wrap {
+	font-family: var(--wac-font);
+	color: var(--wac-text);
+	max-width: 1400px;
+	direction: rtl;
+}
+.wac-wrap * { box-sizing: border-box; }
+.wac-wrap h1, .wac-wrap h2, .wac-wrap h3, .wac-wrap p, .wac-wrap input, .wac-wrap select, .wac-wrap textarea, .wac-wrap button {
+	font-family: var(--wac-font);
+}
+
+.wac-header {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	margin: 16px 0 20px;
+	padding: 18px 24px;
+	background: var(--wac-gradient);
+	color: var(--wac-white);
+	border-radius: var(--wac-radius);
+	box-shadow: var(--wac-shadow-lg);
+}
+.wac-header-logo { width: 60px; height: 60px; flex: 0 0 60px; border-radius: 14px; }
+.wac-header h1 { margin: 0; padding: 0; color: var(--wac-white); font-size: 24px; line-height: 1.4; }
+.wac-header p { margin: 2px 0 0; color: var(--wac-white); opacity: 0.95; }
+
+.wac-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 8px 16px;
+	border: 1px solid var(--wac-border);
+	border-radius: var(--wac-radius-sm);
+	background: var(--wac-surface);
+	color: var(--wac-text);
+	cursor: pointer;
+	font-size: 14px;
+	transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.wac-btn:hover { transform: translateY(-1px); box-shadow: var(--wac-shadow); }
+.wac-btn-primary { background: var(--wac-navy); border-color: var(--wac-navy); color: var(--wac-white); }
+.wac-btn-danger { background: var(--wac-danger-dark); border-color: var(--wac-danger-dark); color: var(--wac-white); }
+
+.wac-input {
+	width: 100%;
+	padding: 8px 12px;
+	border: 1px solid var(--wac-border);
+	border-radius: var(--wac-radius-sm);
+	background: var(--wac-surface);
+	color: var(--wac-text);
+	font-size: 14px;
+	min-height: 38px;
+}
+
+.wac-card {
+	background: var(--wac-surface);
+	border: 1px solid var(--wac-border);
+	border-radius: var(--wac-radius);
+	box-shadow: var(--wac-shadow);
+	padding: 20px;
+}

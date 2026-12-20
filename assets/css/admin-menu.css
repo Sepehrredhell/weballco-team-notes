@@ -1,0 +1,53 @@
+/* Admin menu icon fix — loaded on every admin screen */
+#adminmenu #toplevel_page_wac-notes .wp-menu-image {
+	display: flex !important;
+	align-items: center;
+	justify-content: center;
+	height: 34px;
+	width: 36px;
+	padding: 0 !important;
+}
+
+#adminmenu #toplevel_page_wac-notes .wp-menu-image img {
+	width: 20px !important;
+	height: 20px !important;
+	max-width: 20px !important;
+	max-height: 20px !important;
+	padding: 0 !important;
+	margin: 0 !important;
+	opacity: 1 !important;
+	object-fit: contain;
+	transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+#adminmenu #toplevel_page_wac-notes:hover .wp-menu-image img,
+#adminmenu #toplevel_page_wac-notes.current .wp-menu-image img,
+#adminmenu #toplevel_page_wac-notes.wp-has-current-submenu .wp-menu-image img {
+	transform: scale(1.15);
+	filter: drop-shadow(0 0 4px rgba(42, 181, 181, 0.8));
+}
+
+.folded #adminmenu #toplevel_page_wac-notes .wp-menu-image {
+	width: 36px;
+	height: 34px;
+}
+
+/* Unseen mentions counter */
+#adminmenu #toplevel_page_wac-notes .wac-menu-badge {
+	display: inline-block;
+	min-width: 18px;
+	height: 18px;
+	margin-inline-start: 6px;
+	padding: 0 5px;
+	border-radius: 9px;
+	background: #c0392b;
+	color: #fff;
+	font-size: 11px;
+	line-height: 18px;
+	text-align: center;
+	vertical-align: middle;
+}
+.folded #adminmenu #toplevel_page_wac-notes .wac-menu-badge { display: none; }
+
+/* Dashboard widget font */
+#wac_summary_widget .inside { font-family: 'Vazirmatn', Tahoma, sans-serif; }

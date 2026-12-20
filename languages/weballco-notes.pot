@@ -1,0 +1,485 @@
+# WebAllCo Team Notes
+# Source language: Persian (fa_IR)
+msgid ""
+msgstr ""
+"Project-Id-Version: WebAllCo Team Notes 1.0.0\n"
+"Report-Msgid-Bugs-To: https://weballco.ir\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: \n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"X-Domain: weballco-notes\n"
+
+#: templates/team-page.php
+msgid "%s یادداشت"
+msgstr ""
+
+#: templates/settings-page.php
+msgid "(انگلیسی)"
+msgstr ""
+
+#: templates/settings-page.php
+msgid "(فارسی)"
+msgstr ""
+
+#: templates/dashboard-page.php
+msgid "آخرین فعالیت‌ها"
+msgstr ""
+
+#: templates/notes-board.php
+msgid "ارسال"
+msgstr ""
+
+#: includes/Admin/class-admin.php, templates/about-page.php
+msgid "از ایده تا اجرای برند شما با وب‌آلکو"
+msgstr ""
+
+#: includes/Admin/class-menu.php, templates/team-page.php
+msgid "اعضای تیم"
+msgstr ""
+
+#: templates/categories-page.php
+msgid "افزودن / ویرایش دسته‌بندی"
+msgstr ""
+
+#: includes/Admin/class-admin.php, templates/widget-summary.php
+msgid "امروز"
+msgstr ""
+
+#: templates/dashboard-page.php
+msgid "امروز: %s"
+msgstr ""
+
+#: includes/Admin/class-admin.php
+msgid "انجام شده"
+msgstr ""
+
+#: templates/dashboard-page.php
+msgid "انجام‌شده"
+msgstr ""
+
+#: templates/note-editor.php
+msgid "انصراف"
+msgstr ""
+
+#: templates/note-editor.php
+msgid "اولویت"
+msgstr ""
+
+#: templates/dashboard-page.php
+msgid "اولویت‌های باز"
+msgstr ""
+
+#: templates/categories-page.php
+msgid "اگر کلید موجود را وارد کنید، نام آن به‌روزرسانی می‌شود."
+msgstr ""
+
+#: includes/Admin/class-admin.php
+msgid "این دسته‌بندی حذف شود؟ یادداشت‌های آن به «عمومی» منتقل می‌شوند."
+msgstr ""
+
+#: includes/Admin/class-ajax-handler.php
+msgid "این دسته‌بندی قابل حذف نیست."
+msgstr ""
+
+#: includes/Admin/class-admin.php
+msgid "این یادداشت برای همیشه حذف شود؟"
+msgstr ""
+
+#: templates/note-editor.php
+msgid "با @نام‌کاربری هم‌تیمی را منشن کنید"
+msgstr ""
+
+#: templates/widget-summary.php
+msgid "باز کردن تخته یادداشت‌ها"
+msgstr ""
+
+#: templates/team-page.php
+msgid "برای منشن کردن از @نام‌کاربری استفاده کنید"
+msgstr ""
+
+#: templates/note-editor.php, templates/notes-board.php
+msgid "بستن"
+msgstr ""
+
+#: templates/note-editor.php
+msgid "تاریخ سررسید"
+msgstr ""
+
+#: includes/Admin/class-ajax-handler.php
+msgid "تاریخ شمسی نامعتبر است."
+msgstr ""
+
+#: includes/Admin/class-ajax-handler.php
+msgid "تاریخ میلادی نامعتبر است."
+msgstr ""
+
+#: includes/Admin/class-menu.php, templates/notes-board.php
+msgid "تخته یادداشت‌ها"
+msgstr ""
+
+#: templates/categories-page.php
+msgid "تعداد"
+msgstr ""
+
+#: includes/Admin/class-ajax-handler.php
+msgid "تعداد درخواست‌ها زیاد است. کمی صبر کنید."
+msgstr ""
+
+#: templates/note-card.php
+msgid "تغییر وضعیت"
+msgstr ""
+
+#: includes/Admin/class-ajax-handler.php
+msgid "تغییر وضعیت ناموفق بود."
+msgstr ""
+
+#: includes/Admin/class-menu.php, templates/settings-page.php
+msgid "تنظیمات"
+msgstr ""
+
+#: includes/Admin/class-ajax-handler.php
+msgid "ثبت کامنت ناموفق بود."
+msgstr ""
+
+#: templates/settings-page.php
+msgid "جداکننده تاریخ"
+msgstr ""
+
+#: templates/notes-board.php
+msgid "جستجو در یادداشت‌ها…"
+msgstr ""
+
+#: templates/settings-page.php
+msgid "حداکثر عملیات نوشتن در دقیقه (برای هر کاربر)"
+msgstr ""
+
+#: templates/categories-page.php, templates/note-card.php
+msgid "حذف"
+msgstr ""
+
+#: includes/Admin/class-admin.php
+msgid "حذف شد."
+msgstr ""
+
+#: includes/Admin/class-admin.php
+msgid "خطایی رخ داد. دوباره تلاش کنید."
+msgstr ""
+
+#: includes/Admin/class-dashboard.php
+msgid "خلاصه یادداشت‌های وب‌آلکو"
+msgstr ""
+
+#: includes/Admin/class-menu.php, templates/dashboard-page.php
+msgid "داشبورد تیم"
+msgstr ""
+
+#: includes/Admin/class-admin.php
+msgid "در انتظار"
+msgstr ""
+
+#: includes/Admin/class-admin.php
+msgid "در حال انجام"
+msgstr ""
+
+#: includes/Admin/class-menu.php, templates/about-page.php
+msgid "درباره وب‌آلکو"
+msgstr ""
+
+#: includes/Admin/class-ajax-handler.php
+msgid "دسترسی کافی ندارید."
+msgstr ""
+
+#: templates/note-editor.php
+msgid "دسته‌بندی"
+msgstr ""
+
+#: includes/Admin/class-menu.php
+msgid "دسته‌بندی‌ها"
+msgstr ""
+
+#: templates/categories-page.php
+msgid "دسته‌بندی‌های فعلی"
+msgstr ""
+
+#: templates/note-editor.php
+msgid "ذخیره"
+msgstr ""
+
+#: templates/settings-page.php
+msgid "ذخیره تنظیمات"
+msgstr ""
+
+#: templates/categories-page.php
+msgid "ذخیره دسته‌بندی"
+msgstr ""
+
+#: includes/Admin/class-admin.php
+msgid "ذخیره شد."
+msgstr ""
+
+#: includes/Admin/class-ajax-handler.php
+msgid "ذخیره‌سازی ناموفق بود."
+msgstr ""
+
+#: templates/note-editor.php
+msgid "رنگ یادداشت"
+msgstr ""
+
+#: includes/Admin/class-admin.php
+msgid "زرد"
+msgstr ""
+
+#: templates/note-editor.php
+msgid "ساعت"
+msgstr ""
+
+#: includes/Admin/class-admin.php
+msgid "سبز"
+msgstr ""
+
+#: templates/dashboard-page.php
+msgid "سررسید امروز"
+msgstr ""
+
+#: includes/Admin/class-admin.php
+msgid "سرمه‌ای"
+msgstr ""
+
+#: includes/Admin/class-admin.php
+msgid "سفید"
+msgstr ""
+
+#: templates/note-card.php
+msgid "سنجاق / برداشتن سنجاق"
+msgstr ""
+
+#: templates/note-editor.php
+msgid "سنجاق شود"
+msgstr ""
+
+#: templates/dashboard-page.php
+msgid "شما را در یادداشت"
+msgstr ""
+
+#: templates/settings-page.php
+msgid "شمسی"
+msgstr ""
+
+#: includes/Admin/class-admin.php
+msgid "صورتی"
+msgstr ""
+
+#: templates/about-page.php
+msgid "طراحی برند، طراحی وب‌سایت و دیجیتال مارکتینگ"
+msgstr ""
+
+#: includes/Admin/class-admin.php
+msgid "عادی"
+msgstr ""
+
+#: templates/dashboard-page.php, templates/note-card.php, templates/widget-summary.php
+msgid "عقب‌افتاده"
+msgstr ""
+
+#: templates/note-editor.php
+msgid "عنوان"
+msgstr ""
+
+#: includes/Admin/class-admin.php, includes/Admin/class-ajax-handler.php
+msgid "عنوان یادداشت الزامی است."
+msgstr ""
+
+#: includes/Admin/class-admin.php
+msgid "فردا"
+msgstr ""
+
+#: templates/dashboard-page.php
+msgid "فعالیتی ثبت نشده است."
+msgstr ""
+
+#: templates/settings-page.php
+msgid "فعال‌سازی منشن (@) و اعلان‌ها"
+msgstr ""
+
+#: includes/Admin/class-ajax-handler.php
+msgid "فقط نویسنده یا مدیر می‌تواند این یادداشت را تغییر دهد."
+msgstr ""
+
+#: includes/Admin/class-ajax-handler.php
+msgid "فقط نویسنده یا مدیر می‌تواند این یادداشت را ویرایش کند."
+msgstr ""
+
+#: includes/Admin/class-admin.php
+msgid "فوری"
+msgstr ""
+
+#: includes/Admin/class-admin.php
+msgid "فیروزه‌ای"
+msgstr ""
+
+#: includes/Admin/class-admin.php, templates/about-page.php
+msgid "لوگوی وب‌آلکو"
+msgstr ""
+
+#: includes/Admin/class-ajax-handler.php
+msgid "متن کامنت خالی است."
+msgstr ""
+
+#: templates/note-editor.php
+msgid "متن یادداشت"
+msgstr ""
+
+#: templates/categories-page.php
+msgid "مدیریت دسته‌بندی‌ها"
+msgstr ""
+
+#: templates/dashboard-page.php
+msgid "منشن کرد"
+msgstr ""
+
+#: templates/dashboard-page.php
+msgid "منشنی ندارید."
+msgstr ""
+
+#: templates/dashboard-page.php
+msgid "منشن‌های اخیر شما"
+msgstr ""
+
+#: includes/Admin/class-admin.php
+msgid "مهم"
+msgstr ""
+
+#: templates/settings-page.php
+msgid "میلادی"
+msgstr ""
+
+#: templates/categories-page.php
+msgid "نام"
+msgstr ""
+
+#: includes/Admin/class-ajax-handler.php
+msgid "نام دسته‌بندی الزامی است."
+msgstr ""
+
+#: templates/categories-page.php
+msgid "نام نمایشی"
+msgstr ""
+
+#: templates/about-page.php
+msgid "نسخه افزونه: %s"
+msgstr ""
+
+#: includes/Admin/class-ajax-handler.php
+msgid "نشست منقضی شده است. صفحه را رفرش کنید."
+msgstr ""
+
+#: templates/settings-page.php
+msgid "نمایش تاریخ"
+msgstr ""
+
+#: templates/settings-page.php
+msgid "نوع ارقام"
+msgstr ""
+
+#: templates/settings-page.php
+msgid "هر دو"
+msgstr ""
+
+#: includes/Admin/class-admin.php
+msgid "هفته آینده"
+msgstr ""
+
+#: templates/notes-board.php
+msgid "همه اولویت‌ها"
+msgstr ""
+
+#: templates/notes-board.php
+msgid "همه دسته‌ها"
+msgstr ""
+
+#: templates/notes-board.php
+msgid "همه وضعیت‌ها"
+msgstr ""
+
+#: includes/Admin/class-ajax-handler.php
+msgid "هنوز کامنتی ثبت نشده است."
+msgstr ""
+
+#: templates/widget-summary.php
+msgid "هنوز یادداشتی ثبت نشده است."
+msgstr ""
+
+#: templates/about-page.php
+msgid "وب‌آلکو"
+msgstr ""
+
+#: templates/note-editor.php
+msgid "وضعیت"
+msgstr ""
+
+#: templates/dashboard-page.php
+msgid "وضعیت یادداشت‌ها"
+msgstr ""
+
+#: templates/note-card.php
+msgid "ویرایش"
+msgstr ""
+
+#: includes/Admin/class-admin.php
+msgid "ویرایش یادداشت"
+msgstr ""
+
+#: includes/Admin/class-admin.php, templates/note-editor.php
+msgid "پاک کردن"
+msgstr ""
+
+#: templates/notes-board.php
+msgid "کامنت بنویسید… با @نام‌کاربری هم‌تیمی را منشن کنید"
+msgstr ""
+
+#: templates/note-card.php, templates/notes-board.php
+msgid "کامنت‌ها"
+msgstr ""
+
+#: templates/widget-summary.php
+msgid "کل"
+msgstr ""
+
+#: templates/dashboard-page.php
+msgid "کل یادداشت‌ها"
+msgstr ""
+
+#: templates/categories-page.php
+msgid "کلید"
+msgstr ""
+
+#: templates/categories-page.php
+msgid "کلید انگلیسی (اختیاری)"
+msgstr ""
+
+#: includes/Admin/class-admin.php, templates/note-editor.php, templates/notes-board.php
+msgid "یادداشت جدید"
+msgstr ""
+
+#: includes/Admin/class-ajax-handler.php
+msgid "یادداشت پیدا نشد."
+msgstr ""
+
+#: includes/Admin/class-admin.php, templates/notes-board.php
+msgid "یادداشتی پیدا نشد."
+msgstr ""
+
+#: templates/dashboard-page.php
+msgid "یادداشت‌ها بر اساس دسته"
+msgstr ""
+
+#: templates/notes-board.php
+msgid "یادداشت‌های من"
+msgstr ""
+
+#: includes/Admin/class-menu.php
+msgid "یادداشت‌های وب‌آلکو"
+msgstr ""
+

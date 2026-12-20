@@ -1,0 +1,99 @@
+/*
+ * WebAllCo readability & contrast fixes — loads LAST.
+ * Contrast ratios were measured with the WCAG 2.x formula (see CHANGELOG.md).
+ */
+
+:root {
+	--wac-link: #1a3673;
+}
+@media (prefers-color-scheme: dark) {
+	:root { --wac-link: #7ee0e0; }
+}
+
+/* 1. Own surface so dark-mode tokens never sit on WP's light admin background */
+.wac-wrap {
+	background: var(--wac-bg);
+	padding: 0 20px 24px;
+	border-radius: var(--wac-radius);
+	-webkit-font-smoothing: antialiased;
+}
+.wac-wrap a { color: var(--wac-link); text-decoration: underline; }
+.wac-wrap a:hover { color: var(--wac-teal); }
+
+/* 2. Header / About: gradient direction keeps text on the navy side (RTL) */
+.wac-header, .wac-about { background: linear-gradient(225deg, #1a3673 0%, #1a3673 40%, #2ab5b5 100%); }
+.wac-header h1, .wac-header p, .wac-about h2, .wac-about p { text-shadow: 0 1px 2px rgba(15, 31, 69, 0.55); }
+.wac-about a { color: var(--wac-teal-light); }
+.wac-toast { text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4); }
+
+/* 3. Priority badges (dark variants; warning uses dark text — white fails AA on #d68910) */
+.wac-prio-urgent    { background: var(--wac-danger-dark);  color: #ffffff; }
+.wac-prio-important { background: var(--wac-warning-dark); color: var(--wac-dark); }
+.wac-prio-normal    { background: var(--wac-success-dark); color: #ffffff; }
+
+/* 4. Badges on light notes: dark bg + white text */
+.wac-color-yellow .wac-cat, .wac-color-white .wac-cat, .wac-color-rose .wac-cat, .wac-color-green .wac-cat,
+.wac-color-teal .wac-cat { background: var(--wac-dark); color: #ffffff; }
+.wac-color-yellow .wac-status, .wac-color-white .wac-status, .wac-color-rose .wac-status, .wac-color-green .wac-status,
+.wac-color-teal .wac-status { background: #ffffff; color: var(--wac-navy); border-color: var(--wac-navy); }
+
+/* 5. Badges on Navy note: white bg + navy text, transparent-white border */
+.wac-color-navy .wac-cat, .wac-color-navy .wac-status { background: #ffffff; color: var(--wac-navy); border-color: rgba(255, 255, 255, 0.85); }
+.wac-color-navy .wac-prio { border-color: rgba(255, 255, 255, 0.85); }
+.wac-color-teal .wac-prio { border-color: rgba(15, 31, 69, 0.6); }
+
+/* 6. Icon buttons */
+.wac-color-navy .wac-icon-btn { color: #ffffff; }
+.wac-color-navy .wac-icon-btn:hover { background: rgba(255, 255, 255, 0.2); }
+.wac-color-teal .wac-icon-btn { color: var(--wac-dark); }
+.wac-color-teal .wac-icon-btn:hover { background: rgba(15, 31, 69, 0.18); }
+
+/* 7. Links, mentions and secondary text inside notes */
+.wac-note a { text-decoration: underline; }
+.wac-color-navy a, .wac-color-navy .wac-mention { color: var(--wac-teal-light); }
+.wac-color-teal a, .wac-color-teal .wac-mention { color: var(--wac-dark); text-decoration: underline; }
+.wac-color-yellow .wac-mention, .wac-color-white .wac-mention, .wac-color-rose .wac-mention, .wac-color-green .wac-mention { color: var(--wac-navy); }
+.wac-color-navy .wac-note-foot { border-top-color: rgba(255, 255, 255, 0.45); color: #e3e9f6; }
+.wac-color-teal .wac-note-foot { border-top-color: rgba(15, 31, 69, 0.45); color: var(--wac-dark); }
+.wac-color-navy .wac-created, .wac-color-navy .wac-due { color: #e3e9f6; }
+.wac-color-navy, .wac-color-teal { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+.wac-note .wac-due.is-overdue { text-decoration: underline; text-decoration-style: wavy; }
+
+/* 8. Swatches keep a visible border on every background */
+.wac-swatch { border-color: var(--wac-dark); }
+
+/* 9. Inputs: guaranteed contrast incl. dark mode */
+.wac-wrap .wac-input, .wac-wrap input[type="text"], .wac-wrap input[type="search"], .wac-wrap input[type="number"],
+.wac-wrap input[type="time"], .wac-wrap select, .wac-wrap textarea {
+	background: var(--wac-surface);
+	color: var(--wac-text);
+	border-color: var(--wac-border);
+}
+.wac-wrap ::placeholder { color: var(--wac-muted); opacity: 1; }
+.wac-modal .wac-input { background: var(--wac-surface); color: var(--wac-text); }
+
+/* 10. Stat cards, widget items and lists in dark mode */
+.wac-stat { background: var(--wac-surface); }
+.wac-stat-num { color: var(--wac-text); }
+.wac-widget-item.wac-color-navy .wac-widget-title, .wac-widget-item.wac-color-navy .wac-widget-time { color: #ffffff; }
+.wac-widget-item.wac-color-teal .wac-widget-title, .wac-widget-item.wac-color-teal .wac-widget-time { color: var(--wac-dark); }
+.wac-widget-item .wac-widget-time { font-size: 12px; opacity: 1; }
+
+/* 11. Table / code in dark panels */
+.wac-wrap code { background: rgba(127, 140, 170, 0.2); color: inherit; padding: 1px 6px; border-radius: 4px; }
+
+/* 12. Standard keyboard focus */
+.wac-wrap :focus-visible, .wac-modal :focus-visible {
+	outline: 3px solid var(--wac-navy);
+	outline-offset: 2px;
+	box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.9);
+}
+.wac-color-navy :focus-visible { outline-color: var(--wac-teal-light); box-shadow: none; }
+@media (prefers-color-scheme: dark) {
+	.wac-wrap :focus-visible, .wac-modal :focus-visible { outline-color: var(--wac-teal-light); box-shadow: none; }
+}
+
+/* 13. Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+	.wac-wrap *, #adminmenu #toplevel_page_wac-notes * { transition: none !important; animation: none !important; }
+}
