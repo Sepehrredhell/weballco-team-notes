@@ -59,6 +59,10 @@ class Settings {
 		self::$cache = null;
 	}
 
+	public static function flush_cache() {
+		self::$cache = null;
+	}
+
 	public static function categories() {
 		return (array) self::get( 'categories', array() );
 	}

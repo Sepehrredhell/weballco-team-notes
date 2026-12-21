@@ -268,18 +268,176 @@ class Ajax_Handler {
 		$this->guard( 'manage_options', true );
 		global $wpdb;
 		$slug = Sanitizer::slug( $this->post( 'slug' ) );
-		$cats = Settings::categories();
-		if ( 'general' === $slug || ! isset( $cats[ $slug ] ) ) {
+		if ( '' === $slug || 'general' === $slug ) {
 			wp_send_json_error( array( 'message' => __( 'این دسته‌بندی قابل حذف نیست.', 'weballco-notes' ) ), 422 );
 		}
-		$moved = $wpdb->update( Note::table(), array( 'category' => 'general' ), array( 'category' => $slug ), array( '%s' ), array( '%s' ) );
-		if ( false === $moved ) {
-			wp_send_json_error( array( 'message' => __( 'انتقال یادداشت‌های دسته ناموفق بود.', 'weballco-notes' ) ), 500 );
+
+		$table       = Note::table();
+		$options     = $wpdb->options;
+		$option_name = Settings::OPTION;
+
+		// Direct mysqli on the standard wpdb write handle only; no wpdb query()/retry path.
+		$dbh = ( isset( $wpdb->dbh ) && is_object( $wpdb->dbh ) && get_class( $wpdb->dbh ) === 'mysqli' && get_class( $wpdb ) === 'wpdb' ) ? $wpdb->dbh : null;
+		$client = function_exists( 'mysqli_get_client_info' ) ? (string) mysqli_get_client_info() : '';
+		$is_mysqlnd = ( false !== strpos( $client, 'mysqlnd' ) );
+		if ( null === $dbh || ! $is_mysqlnd || ! function_exists( 'mysqli_query' ) || ! function_exists( 'mysqli_real_escape_string' ) || ! function_exists( 'mysqli_affected_rows' ) ) {
+			wp_send_json_error(
+				array( 'message' => __( 'حذف دسته ناموفق بود: امکان اجرای امن تراکنش روی اتصال mysqli/mysqlnd استاندارد وردپرس وجود ندارد.', 'weballco-notes' ) ),
+				500
+			);
 		}
-		unset( $cats[ $slug ] );
-		Settings::update( array( 'categories' => $cats ) );
-		Note::flush_cache();
-		wp_send_json_success();
+
+		$mysqli_query = static function ( $sql ) use ( $dbh ) {
+			try {
+				return @mysqli_query( $dbh, $sql );
+			} catch ( \mysqli_sql_exception $e ) {
+				return false;
+			}
+		};
+
+		$invalidate_caches = static function () use ( $option_name ) {
+			Settings::flush_cache();
+			wp_cache_delete( $option_name, 'options' );
+			wp_cache_delete( 'alloptions', 'options' );
+			wp_cache_delete( 'notoptions', 'options' );
+			Note::flush_cache();
+		};
+
+		$fail = static function ( $message, $code = 500 ) {
+			wp_send_json_error( array( 'message' => $message ), $code );
+		};
+
+		$fail_uncertain = static function () use ( $invalidate_caches ) {
+			$invalidate_caches();
+			wp_send_json_error(
+				array( 'message' => __( 'حذف دسته ناموفق بود. وضعیت داده‌ها نامشخص است؛ بررسی دستی لازم است.', 'weballco-notes' ) ),
+				500
+			);
+		};
+
+		$esc = static function ( $value ) use ( $dbh ) {
+			return mysqli_real_escape_string( $dbh, (string) $value );
+		};
+
+		// Preflight: both tables must be InnoDB on the same write connection before any change.
+		$tables_sql = "'" . $esc( $table ) . "', '" . $esc( $options ) . "'";
+		$engines_sql = "SELECT ENGINE FROM information_schema.TABLES WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME IN ({$tables_sql})";
+		$engines_res = $mysqli_query( $engines_sql );
+		if ( false === $engines_res ) {
+			$fail( __( 'حذف دسته ناموفق بود.', 'weballco-notes' ) );
+		}
+		$engines = array();
+		while ( true ) {
+			$row = mysqli_fetch_assoc( $engines_res );
+			if ( false === $row ) {
+				mysqli_free_result( $engines_res );
+				$fail( __( 'حذف دسته ناموفق بود.', 'weballco-notes' ) );
+			}
+			if ( null === $row ) {
+				break;
+			}
+			$engines[] = strtoupper( (string) ( isset( $row['ENGINE'] ) ? $row['ENGINE'] : '' ) );
+		}
+		mysqli_free_result( $engines_res );
+		if ( count( $engines ) !== 2 || count( array_unique( $engines ) ) !== 1 || 'INNODB' !== $engines[0] ) {
+			$fail( __( 'حذف دسته ناموفق بود.', 'weballco-notes' ) );
+		}
+
+		if ( false === $mysqli_query( 'START TRANSACTION' ) ) {
+			$fail( __( 'حذف دسته ناموفق بود.', 'weballco-notes' ) );
+		}
+
+		$ok = true;
+
+		$option_sql = "SELECT option_value, autoload FROM `{$options}` WHERE option_name = '" . $esc( $option_name ) . "' LIMIT 1 FOR UPDATE";
+		$option_res = $mysqli_query( $option_sql );
+		$option_row = null;
+		if ( false === $option_res ) {
+			$ok = false;
+		} else {
+			$option_row = mysqli_fetch_assoc( $option_res );
+			if ( false === $option_row ) {
+				mysqli_free_result( $option_res );
+				$ok = false;
+				$option_row = null;
+			} else {
+				mysqli_free_result( $option_res );
+				if ( null === $option_row ) {
+					$option_row = null; // Missing row: insert path.
+				} elseif ( ! is_array( $option_row ) ) {
+					$ok = false;
+					$option_row = null;
+				}
+			}
+		}
+
+		$current = Settings::defaults();
+		if ( $ok && null !== $option_row ) {
+			$raw = maybe_unserialize( isset( $option_row['option_value'] ) ? $option_row['option_value'] : '' );
+			if ( is_array( $raw ) ) {
+				$current = wp_parse_args( $raw, Settings::defaults() );
+			} else {
+				// Existing row is malformed; do not silently overwrite settings.
+				$ok = false;
+			}
+		}
+
+		$cats = ( isset( $current['categories'] ) && is_array( $current['categories'] ) ) ? $current['categories'] : array();
+		if ( empty( $cats ) ) {
+			$cats = Settings::default_categories();
+		}
+		if ( $ok && ( 'general' === $slug || ! isset( $cats[ $slug ] ) ) ) {
+			$rolled_back = $mysqli_query( 'ROLLBACK' );
+			if ( false === $rolled_back ) {
+				$fail_uncertain();
+			}
+			$fail( __( 'این دسته‌بندی قابل حذف نیست.', 'weballco-notes' ), 422 );
+		}
+
+		if ( $ok ) {
+			$move_sql = "UPDATE `{$table}` SET category = 'general' WHERE category = '" . $esc( $slug ) . "'";
+			$moved    = $mysqli_query( $move_sql );
+			if ( false === $moved ) {
+				$ok = false;
+			}
+		}
+
+		if ( $ok ) {
+			unset( $cats[ $slug ] );
+			$current['categories'] = $cats;
+			$serialized            = maybe_serialize( $current );
+			if ( null !== $option_row ) {
+				$save_sql = "UPDATE `{$options}` SET option_value = '" . $esc( $serialized ) . "' WHERE option_name = '" . $esc( $option_name ) . "'";
+				$saved    = $mysqli_query( $save_sql );
+				if ( false === $saved || 1 !== (int) mysqli_affected_rows( $dbh ) ) {
+					$ok = false;
+				}
+			} else {
+				$save_sql = "INSERT INTO `{$options}` (option_name, option_value, autoload) VALUES ('" . $esc( $option_name ) . "', '" . $esc( $serialized ) . "', 'yes')";
+				$saved    = $mysqli_query( $save_sql );
+				if ( false === $saved || 1 !== (int) mysqli_affected_rows( $dbh ) ) {
+					$ok = false;
+				}
+			}
+		}
+
+		if ( $ok ) {
+			$committed = $mysqli_query( 'COMMIT' );
+			if ( false === $committed ) {
+				// Best effort only; a later rollback success does not prove COMMIT did not happen.
+				$mysqli_query( 'ROLLBACK' );
+				$fail_uncertain();
+			}
+
+			$invalidate_caches();
+			wp_send_json_success();
+		}
+
+		$rolled_back = $mysqli_query( 'ROLLBACK' );
+		if ( false === $rolled_back ) {
+			$fail_uncertain();
+		}
+		$fail( __( 'حذف دسته ناموفق بود.', 'weballco-notes' ) );
 	}
 
 	/* ---------------------------- Date convert ---------------------------- */
