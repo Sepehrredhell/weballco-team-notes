@@ -139,7 +139,9 @@
 		});
 		if (this.clearBtn) { this.clearBtn.addEventListener('click', function () { self.clear(); }); }
 		document.addEventListener('click', function (e) {
-			if (!self.pop.hidden && !self.wrap.contains(e.target)) { self.close(); }
+			if (self.pop.hidden) { return; }
+			if (e.target && e.target.nodeType === 1 && e.target.isConnected === false) { return; }
+			if (!self.wrap.contains(e.target)) { self.close(); }
 		});
 		document.addEventListener('keydown', function (e) {
 			if (e.key === 'Escape' && !self.pop.hidden) { self.close(); self.input.focus(); }
@@ -148,6 +150,7 @@
 			var t = e.target.closest('button');
 			if (!t) { return; }
 			e.preventDefault();
+			e.stopPropagation();
 			if (t.dataset.nav) { self.nav(+t.dataset.nav); }
 			else if (t.dataset.day) { self.pick([self.view.y, self.view.m, +t.dataset.day]); }
 			else if (t.dataset.quick) { self.quick(t.dataset.quick); }

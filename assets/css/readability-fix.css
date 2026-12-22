@@ -72,6 +72,40 @@
 .wac-wrap ::placeholder { color: var(--wac-muted); opacity: 1; }
 .wac-modal .wac-input { background: var(--wac-surface); color: var(--wac-text); }
 
+/* 9b. Native select lists: the popup is drawn by the browser/OS, so every option
+       needs explicit colours. Without them dark text can land on the navy surface
+       and only the highlighted (selected) row stays readable. Plugin-scoped only. */
+.wac-wrap select.wac-input, .wac-modal select.wac-input { color-scheme: light; }
+.wac-wrap .wac-input option, .wac-modal .wac-input option {
+	background-color: #ffffff;
+	color: #0f1f45;
+}
+.wac-wrap .wac-input option:hover, .wac-modal .wac-input option:hover,
+.wac-wrap .wac-input option:focus, .wac-modal .wac-input option:focus {
+	background-color: #7ee0e0;
+	color: #0f1f45;
+}
+.wac-wrap .wac-input option:checked, .wac-modal .wac-input option:checked {
+	background-color: #1a3673;
+	color: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+	.wac-wrap select.wac-input, .wac-modal select.wac-input { color-scheme: dark; }
+	.wac-wrap .wac-input option, .wac-modal .wac-input option {
+		background-color: #152247;
+		color: #eef2fb;
+	}
+	.wac-wrap .wac-input option:hover, .wac-modal .wac-input option:hover,
+	.wac-wrap .wac-input option:focus, .wac-modal .wac-input option:focus {
+		background-color: #7ee0e0;
+		color: #0f1f45;
+	}
+	.wac-wrap .wac-input option:checked, .wac-modal .wac-input option:checked {
+		background-color: #2ab5b5;
+		color: #0f1f45;
+	}
+}
+
 /* 10. Stat cards, widget items and lists in dark mode */
 .wac-stat { background: var(--wac-surface); }
 .wac-stat-num { color: var(--wac-text); }
